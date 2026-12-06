@@ -9,25 +9,45 @@ import plotly.graph_objects as go
 import requests
 import re
 
+
 def save_lead_to_google_sheet(data):
+    import requests
+
     try:
         url = st.secrets["GOOGLE_SCRIPT_URL"]
 
         response = requests.post(
             url,
             json=data,
-            timeout=30
+            timeout=40,
+            allow_redirects=True
         )
 
         response.raise_for_status()
-        result = response.json()
 
-        return result.get("success", False)
+        try:
+            result = response.json()
+        except ValueError:
+            return False, (
+                f"Google returned an unexpected response. "
+                f"HTTP status: {response.status_code}. "
+                f"Response: {response.text[:300]}"
+            )
+
+        if result.get("success"):
+            return True, "Saved successfully"
+
+        return False, result.get("error", "Google Apps Script rejected the submission.")
+
+    except requests.exceptions.Timeout:
+        return False, "Google Apps Script timed out."
+
+    except requests.exceptions.RequestException as error:
+        return False, f"Network error: {str(error)}"
 
     except Exception as error:
-        st.error("Unable to connect to Google Sheets. Please try again.")
-        print("Google Sheets error:", str(error))
-        return False
+        return False, f"Unexpected error: {str(error)}"
+
 
 
 st.markdown("---")
