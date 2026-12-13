@@ -1,3 +1,4 @@
+import math
 import re
 from datetime import datetime
 
@@ -327,23 +328,49 @@ def format_inr_axis(value):
         return "₹0"
     if abs(value) >= 1_00_00_000:
         cr = value / 1_00_00_000
-        return f"₹{cr:.1f} Cr" if cr % 1 != 0 else f"₹{cr:.0f} Cr"
+        return f"₹{cr:.2f} Cr".rstrip("0").rstrip(".") if cr % 1 != 0 else f"₹{cr:.0f} Cr"
     elif abs(value) >= 1_00_000:
         lakh = value / 1_00_000
-        return f"₹{lakh:.1f} L" if lakh % 1 != 0 else f"₹{lakh:.0f} L"
+        return f"₹{lakh:.2f} L".rstrip("0").rstrip(".") if lakh % 1 != 0 else f"₹{lakh:.0f} L"
     elif abs(value) >= 1_000:
-        return f"₹{value / 1_000:.0f}K"
+        k = value / 1_000
+        return f"₹{k:.1f}K" if k % 1 != 0 else f"₹{k:.0f}K"
     else:
         return f"₹{value:,.0f}"
 
 
-def build_inr_ticks(max_value, steps=5):
-    """Generate clean Y-axis tick values and Indian currency labels."""
+def build_nice_inr_ticks(max_value, target_steps=5):
+    """Generate clean, round Y-axis tick values and Indian currency labels."""
     if max_value <= 0:
-        return [0], ["₹0"]
-    tickvals = [max_value * i / steps for i in range(steps + 1)]
+        return [0, 1000], ["₹0", "₹1K"], [0, 1000]
+
+    raw_step = max_value / target_steps
+    magnitude = 10 ** math.floor(math.log10(raw_step))
+    residual = raw_step / magnitude
+
+    if residual <= 1.0:
+        nice_factor = 1.0
+    elif residual <= 2.0:
+        nice_factor = 2.0
+    elif residual <= 2.5:
+        nice_factor = 2.5
+    elif residual <= 5.0:
+        nice_factor = 5.0
+    else:
+        nice_factor = 10.0
+
+    step = nice_factor * magnitude
+    top_tick = math.ceil(max_value / step) * step
+
+    tickvals = []
+    current = 0.0
+    while current <= top_tick + (step * 0.001):
+        tickvals.append(round(current, 2))
+        current += step
+
     ticktext = [format_inr_axis(v) for v in tickvals]
-    return tickvals, ticktext
+    y_upper = max(top_tick, max_value * 1.04)
+    return tickvals, ticktext, [0, y_upper]
 
 
 def calculate_sip(monthly_sip, annual_return, step_up, years):
@@ -586,7 +613,7 @@ selected_view = st.radio(
 if selected_view == "📊 Visual Charts":
     st.markdown('<div class="chart-heading">Wealth Growth Trajectory</div>', unsafe_allow_html=True)
 
-    y_tickvals, y_ticktext = build_inr_ticks(estimated_wealth)
+    y_tickvals, y_ticktext, y_range = build_nice_inr_ticks(estimated_wealth)
 
     growth_fig = go.Figure()
 
@@ -614,6 +641,7 @@ if selected_view == "📊 Visual Charts":
 
     growth_fig.update_layout(
         height=410,
+        autosize=True,
         template="plotly_white",
         font=dict(family="DM Sans, sans-serif", color="#142136", size=12),
         margin=dict(l=15, r=20, t=40, b=20),
@@ -642,11 +670,13 @@ if selected_view == "📊 Visual Charts":
         linecolor="#e6dfd3",
         tickfont=dict(color="#142136"),
         title_font=dict(color="#142136"),
+        range=[0, int(years)],
         dtick=1 if years <= 15 else (2 if years <= 30 else 5)
     )
     growth_fig.update_yaxes(
         tickvals=y_tickvals,
         ticktext=y_ticktext,
+        range=y_range,
         gridcolor="#f2ede4",
         linecolor="#e6dfd3",
         tickfont=dict(color="#142136"),
@@ -681,6 +711,7 @@ if selected_view == "📊 Visual Charts":
 
         pie_fig.update_layout(
             height=360,
+            autosize=True,
             template="plotly_white",
             font=dict(family="DM Sans, sans-serif", color="#142136"),
             showlegend=True,
@@ -716,9 +747,10 @@ if selected_view == "📊 Visual Charts":
         )
 
     with chart_col2:
-        st.markdown('<div class="chart-heading">Annual Monthly SIP Progression</div>', unsafe_allow_html=True)
+        st.markdown('<div class="chart-heading">Monthly SIP Progression (Year-by-Year)</div>', unsafe_allow_html=True)
 
-        sip_tickvals, sip_ticktext = build_inr_ticks(final_monthly_sip)
+        sip_tickvals, sip_ticktext, sip_y_range = build_nice_inr_ticks(final_monthly_sip)
+        x_step = 1 if years <= 15 else (2 if years <= 30 else 5)
 
         sip_fig = go.Figure()
 
@@ -733,17 +765,18 @@ if selected_view == "📊 Visual Charts":
             ),
             hovertemplate=(
                 "<b>Year %{x}</b><br>"
-                "Monthly SIP: <b>₹%{y:,.0f}</b><br>"
-                "Annual Outlay: ₹%{customdata:,.0f}<extra></extra>"
+                "Monthly SIP: <b>₹%{y:,.0f}/mo</b><br>"
+                "Annual Outlay: ₹%{customdata:,.0f}/yr<extra></extra>"
             )
         ))
 
         sip_fig.update_layout(
             height=360,
+            autosize=True,
             template="plotly_white",
             font=dict(family="DM Sans, sans-serif", color="#142136"),
             xaxis_title="Investment Year",
-            yaxis_title="Monthly SIP",
+            yaxis_title="Monthly SIP Amount",
             margin=dict(l=15, r=15, t=20, b=35),
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
@@ -760,11 +793,15 @@ if selected_view == "📊 Visual Charts":
             linecolor="#e6dfd3",
             tickfont=dict(color="#142136"),
             title_font=dict(color="#142136"),
-            nticks=min(int(years), 10)
+            tickmode="linear",
+            tick0=1,
+            dtick=x_step,
+            range=[0.4, int(years) + 0.6]
         )
         sip_fig.update_yaxes(
             tickvals=sip_tickvals,
             ticktext=sip_ticktext,
+            range=sip_y_range,
             gridcolor="#f2ede4",
             linecolor="#e6dfd3",
             tickfont=dict(color="#142136"),
