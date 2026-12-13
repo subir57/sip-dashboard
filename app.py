@@ -39,7 +39,6 @@ st.markdown("""
     --muted: #6e6862;
 }
 
-/* Hide default Streamlit chrome for a pure web-app feel */
 #MainMenu {visibility: hidden;}
 header[data-testid="stHeader"] {background: transparent;}
 footer {visibility: hidden;}
@@ -54,6 +53,32 @@ footer {visibility: hidden;}
     max-width: 1200px;
     padding-top: 1.5rem;
     padding-bottom: 3rem;
+}
+
+/* Force all widget labels to stay clearly visible */
+div[data-testid="stNumberInput"] label,
+div[data-testid="stNumberInput"] label p,
+div[data-testid="stTextInput"] label,
+div[data-testid="stTextInput"] label p,
+div[data-testid="stSelectbox"] label,
+div[data-testid="stSelectbox"] label p,
+div[data-testid="stMultiSelect"] label,
+div[data-testid="stMultiSelect"] label p,
+div[data-testid="stTextArea"] label,
+div[data-testid="stTextArea"] label p {
+    color: #142136 !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+div[data-testid="stNumberInput"],
+div[data-testid="stNumberInput"] > div {
+    width: 100% !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
 /* Hero Banner */
@@ -116,20 +141,6 @@ footer {visibility: hidden;}
     font-weight: 700;
     margin-top: 0;
     margin-bottom: 16px;
-}
-
-/* Input Control Wrapper */
-.planner-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 26px;
-    box-shadow: 0 6px 20px rgba(20, 33, 54, 0.03);
-    margin-bottom: 10px;
-}
-
-div[data-testid="stNumberInput"] {
-    width: 100% !important;
 }
 
 /* KPI Metric Cards */
@@ -255,7 +266,6 @@ div[data-testid="stFormSubmitButton"] button:hover {
     letter-spacing: 0.5px;
 }
 
-/* Clean Input Borders */
 div[data-testid="stNumberInput"] input,
 div[data-testid="stTextInput"] input,
 div[data-testid="stTextArea"] textarea {
@@ -373,7 +383,7 @@ st.markdown("""
 
 
 # ---------------------------------------------------------
-# SIP CALCULATOR INPUTS (RESPONSIVE 2x2 GRID)
+# SIP CALCULATOR INPUTS
 # ---------------------------------------------------------
 
 st.markdown("""
@@ -381,50 +391,53 @@ st.markdown("""
 <div class="section-title">Wealth Journey Planner</div>
 """, unsafe_allow_html=True)
 
-with st.container(border=True):
-    row1_col1, row1_col2 = st.columns(2, gap="large")
+row1_col1, row1_col2 = st.columns(2, gap="large")
 
-    with row1_col1:
-        monthly_sip = st.number_input(
-            "Initial Monthly SIP (₹)",
-            min_value=500,
-            max_value=10_00_00_000,
-            value=10000,
-            step=1000,
-            help="Starting monthly investment amount."
-        )
+with row1_col1:
+    monthly_sip = st.number_input(
+        "Initial Monthly SIP (₹)",
+        min_value=500,
+        max_value=10_00_00_000,
+        value=10000,
+        step=1000,
+        key="wv_monthly_sip",
+        help="Starting monthly investment amount."
+    )
 
-    with row1_col2:
-        annual_return = st.number_input(
-            "Expected Return (% p.a.)",
-            min_value=0.0,
-            max_value=40.0,
-            value=12.0,
-            step=0.5,
-            help="Expected annualized rate of return."
-        )
+with row1_col2:
+    annual_return = st.number_input(
+        "Expected Return (% p.a.)",
+        min_value=0.0,
+        max_value=40.0,
+        value=12.0,
+        step=0.5,
+        key="wv_annual_return",
+        help="Expected annualized rate of return."
+    )
 
-    row2_col1, row2_col2 = st.columns(2, gap="large")
+row2_col1, row2_col2 = st.columns(2, gap="large")
 
-    with row2_col1:
-        step_up = st.number_input(
-            "Annual Step-Up (%)",
-            min_value=0.0,
-            max_value=100.0,
-            value=10.0,
-            step=1.0,
-            help="Percentage increase in your monthly SIP every 12 months."
-        )
+with row2_col1:
+    step_up = st.number_input(
+        "Annual Step-Up (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=10.0,
+        step=1.0,
+        key="wv_step_up",
+        help="Percentage increase in your monthly SIP every 12 months."
+    )
 
-    with row2_col2:
-        years = st.number_input(
-            "Duration (Years)",
-            min_value=1,
-            max_value=50,
-            value=15,
-            step=1,
-            help="Total investment horizon in years."
-        )
+with row2_col2:
+    years = st.number_input(
+        "Duration (Years)",
+        min_value=1,
+        max_value=50,
+        value=15,
+        step=1,
+        key="wv_years",
+        help="Total investment horizon in years."
+    )
 
 
 # ---------------------------------------------------------
@@ -507,157 +520,154 @@ tab_growth, tab_breakdown, tab_ledger = st.tabs([
 ])
 
 with tab_growth:
-    with st.container(border=True):
-        growth_fig = go.Figure()
+    growth_fig = go.Figure()
 
-        growth_fig.add_trace(go.Scatter(
-            x=monthly_df["Year_Float"],
-            y=monthly_df["Portfolio Value"],
-            mode="lines",
-            name="Estimated Corpus",
-            line=dict(color="#5e1931", width=3.5),
-            fill="tozeroy",
-            fillcolor="rgba(94, 25, 49, 0.09)",
-            hovertemplate="<b>Estimated Corpus:</b> ₹%{y:,.0f}<extra></extra>"
-        ))
+    growth_fig.add_trace(go.Scatter(
+        x=monthly_df["Year_Float"],
+        y=monthly_df["Portfolio Value"],
+        mode="lines",
+        name="Estimated Corpus",
+        line=dict(color="#5e1931", width=3.5),
+        fill="tozeroy",
+        fillcolor="rgba(94, 25, 49, 0.09)",
+        hovertemplate="<b>Estimated Corpus:</b> ₹%{y:,.0f}<extra></extra>"
+    ))
 
-        growth_fig.add_trace(go.Scatter(
-            x=monthly_df["Year_Float"],
-            y=monthly_df["Investment"],
-            mode="lines",
-            name="Total Invested",
-            line=dict(color="#c5a059", width=2.5, dash="dash"),
-            hovertemplate="<b>Total Invested:</b> ₹%{y:,.0f}<extra></extra>"
-        ))
+    growth_fig.add_trace(go.Scatter(
+        x=monthly_df["Year_Float"],
+        y=monthly_df["Investment"],
+        mode="lines",
+        name="Total Invested",
+        line=dict(color="#c5a059", width=2.5, dash="dash"),
+        hovertemplate="<b>Total Invested:</b> ₹%{y:,.0f}<extra></extra>"
+    ))
 
-        growth_fig.update_layout(
-            height=420,
+    growth_fig.update_layout(
+        height=420,
+        template="plotly_white",
+        font=dict(family="DM Sans, sans-serif", color="#142136"),
+        margin=dict(l=10, r=10, t=30, b=10),
+        xaxis_title="Investment Horizon (Years)",
+        yaxis_title="Value (₹)",
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1
+        ),
+        hovermode="x unified",
+        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)"
+    )
+
+    growth_fig.update_xaxes(showgrid=False)
+    growth_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
+
+    st.plotly_chart(
+        growth_fig,
+        use_container_width=True,
+        config={"displayModeBar": False}
+    )
+
+with tab_breakdown:
+    chart_col1, chart_col2 = st.columns(2, gap="large")
+
+    with chart_col1:
+        st.markdown("**Principal vs. Compounding Gains**")
+        pie_fig = go.Figure(data=[go.Pie(
+            labels=["Total Invested", "Wealth Generated"],
+            values=[total_invested, max(wealth_generated, 0)],
+            hole=0.68,
+            marker=dict(
+                colors=["#c5a059", "#5e1931"],
+                line=dict(color="#ffffff", width=2)
+            ),
+            textinfo="percent",
+            hovertemplate="<b>%{label}</b><br>₹%{value:,.0f} (%{percent})<extra></extra>"
+        )])
+
+        pie_fig.update_layout(
+            height=340,
             template="plotly_white",
             font=dict(family="DM Sans, sans-serif", color="#142136"),
-            margin=dict(l=10, r=10, t=30, b=10),
-            xaxis_title="Investment Horizon (Years)",
-            yaxis_title="Value (₹)",
-            legend=dict(
-                orientation="h",
-                yanchor="bottom",
-                y=1.02,
-                xanchor="right",
-                x=1
-            ),
-            hovermode="x unified",
-            plot_bgcolor="rgba(0,0,0,0)",
-            paper_bgcolor="rgba(0,0,0,0)"
+            showlegend=True,
+            legend=dict(orientation="h", y=-0.1, x=0.2),
+            margin=dict(l=10, r=10, t=15, b=30),
+            annotations=[dict(
+                text=f"<b>{format_inr(estimated_wealth)}</b><br><span style='font-size:11px;color:#6e6862'>Total Corpus</span>",
+                x=0.5, y=0.5, font_size=16, showarrow=False
+            )]
         )
 
-        growth_fig.update_xaxes(showgrid=False)
-        growth_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
-
         st.plotly_chart(
-            growth_fig,
+            pie_fig,
             use_container_width=True,
             config={"displayModeBar": False}
         )
 
-with tab_breakdown:
-    with st.container(border=True):
-        chart_col1, chart_col2 = st.columns(2, gap="large")
+    with chart_col2:
+        st.markdown("**Annual Monthly SIP Progression**")
+        sip_fig = go.Figure()
 
-        with chart_col1:
-            st.markdown("**Principal vs. Compounding Gains**")
-            pie_fig = go.Figure(data=[go.Pie(
-                labels=["Total Invested", "Wealth Generated"],
-                values=[total_invested, max(wealth_generated, 0)],
-                hole=0.68,
-                marker=dict(
-                    colors=["#c5a059", "#5e1931"],
-                    line=dict(color="#ffffff", width=2)
-                ),
-                textinfo="percent",
-                hovertemplate="<b>%{label}</b><br>₹%{value:,.0f} (%{percent})<extra></extra>"
-            )])
+        sip_fig.add_trace(go.Bar(
+            x=yearly_df["Year"],
+            y=yearly_df["Monthly SIP"],
+            name="Monthly SIP",
+            marker_color="#5e1931",
+            marker_line_width=0,
+            hovertemplate="<b>Year %{x}</b><br>Monthly SIP: ₹%{y:,.0f}<extra></extra>"
+        ))
 
-            pie_fig.update_layout(
-                height=340,
-                template="plotly_white",
-                font=dict(family="DM Sans, sans-serif", color="#142136"),
-                showlegend=True,
-                legend=dict(orientation="h", y=-0.1, x=0.2),
-                margin=dict(l=10, r=10, t=15, b=30),
-                annotations=[dict(
-                    text=f"<b>{format_inr(estimated_wealth)}</b><br><span style='font-size:11px;color:#6e6862'>Total Corpus</span>",
-                    x=0.5, y=0.5, font_size=16, showarrow=False
-                )]
-            )
+        sip_fig.update_layout(
+            height=340,
+            template="plotly_white",
+            font=dict(family="DM Sans, sans-serif", color="#142136"),
+            xaxis_title="Year",
+            yaxis_title="Monthly SIP (₹)",
+            margin=dict(l=10, r=10, t=15, b=10),
+            plot_bgcolor="rgba(0,0,0,0)",
+            paper_bgcolor="rgba(0,0,0,0)"
+        )
 
-            st.plotly_chart(
-                pie_fig,
-                use_container_width=True,
-                config={"displayModeBar": False}
-            )
+        sip_fig.update_xaxes(showgrid=False, dtick=1 if years <= 15 else 2)
+        sip_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
 
-        with chart_col2:
-            st.markdown("**Annual Monthly SIP Progression**")
-            sip_fig = go.Figure()
-
-            sip_fig.add_trace(go.Bar(
-                x=yearly_df["Year"],
-                y=yearly_df["Monthly SIP"],
-                name="Monthly SIP",
-                marker_color="#5e1931",
-                marker_line_width=0,
-                hovertemplate="<b>Year %{x}</b><br>Monthly SIP: ₹%{y:,.0f}<extra></extra>"
-            ))
-
-            sip_fig.update_layout(
-                height=340,
-                template="plotly_white",
-                font=dict(family="DM Sans, sans-serif", color="#142136"),
-                xaxis_title="Year",
-                yaxis_title="Monthly SIP (₹)",
-                margin=dict(l=10, r=10, t=15, b=10),
-                plot_bgcolor="rgba(0,0,0,0)",
-                paper_bgcolor="rgba(0,0,0,0)"
-            )
-
-            sip_fig.update_xaxes(showgrid=False, dtick=1 if years <= 15 else 2)
-            sip_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
-
-            st.plotly_chart(
-                sip_fig,
-                use_container_width=True,
-                config={"displayModeBar": False}
-            )
+        st.plotly_chart(
+            sip_fig,
+            use_container_width=True,
+            config={"displayModeBar": False}
+        )
 
 with tab_ledger:
-    with st.container(border=True):
-        display_df = yearly_df.copy()
+    display_df = yearly_df.copy()
 
-        for column in [
-            "Monthly SIP",
-            "Annual Investment",
-            "Total Investment",
-            "Estimated Wealth",
-            "Wealth Generated"
-        ]:
-            display_df[column] = display_df[column].apply(
-                lambda value: f"₹{value:,.0f}"
-            )
-
-        st.dataframe(
-            display_df,
-            use_container_width=True,
-            hide_index=True,
-            height=380
+    for column in [
+        "Monthly SIP",
+        "Annual Investment",
+        "Total Investment",
+        "Estimated Wealth",
+        "Wealth Generated"
+    ]:
+        display_df[column] = display_df[column].apply(
+            lambda value: f"₹{value:,.0f}"
         )
 
-        csv_data = yearly_df.to_csv(index=False).encode("utf-8")
+    st.dataframe(
+        display_df,
+        use_container_width=True,
+        hide_index=True,
+        height=380
+    )
 
-        st.download_button(
-            label="⬇ Download Year-wise Projection (CSV)",
-            data=csv_data,
-            file_name="wealth_vision_projection.csv",
-            mime="text/csv"
-        )
+    csv_data = yearly_df.to_csv(index=False).encode("utf-8")
+
+    st.download_button(
+        label="⬇ Download Year-wise Projection (CSV)",
+        data=csv_data,
+        file_name="wealth_vision_projection.csv",
+        mime="text/csv"
+    )
 
 st.markdown("---")
 
