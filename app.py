@@ -1,4 +1,3 @@
-
 import re
 from datetime import datetime
 
@@ -13,7 +12,7 @@ import streamlit as st
 # ---------------------------------------------------------
 
 st.set_page_config(
-    page_title="WEALTH VISION | Premium Wealth Planning",
+    page_title="WEALTH VISION | Private Wealth Planner",
     page_icon="💎",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -21,166 +20,242 @@ st.set_page_config(
 
 
 # ---------------------------------------------------------
-# LUXURY THEME
+# LUXURY PRIVATE-BANKING THEME & CSS
 # ---------------------------------------------------------
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-    --burgundy: #641d35;
-    --gold: #c6a15b;
-    --navy: #17243b;
-    --cream: #f8f5ef;
-    --muted: #77716b;
+    --burgundy: #5e1931;
+    --burgundy-light: #7c2443;
+    --gold: #c5a059;
+    --gold-soft: #efe6d5;
+    --navy: #142136;
+    --cream: #f7f4ee;
+    --surface: #ffffff;
+    --border: #e6dfd3;
+    --muted: #6e6862;
 }
 
+/* Hide default Streamlit chrome for a pure web-app feel */
+#MainMenu {visibility: hidden;}
+header[data-testid="stHeader"] {background: transparent;}
+footer {visibility: hidden;}
+
 .stApp {
-    background: var(--cream);
+    background-color: var(--cream);
     color: var(--navy);
     font-family: 'DM Sans', sans-serif;
 }
 
 .block-container {
-    max-width: 1250px;
-    padding-top: 2rem;
+    max-width: 1200px;
+    padding-top: 1.5rem;
     padding-bottom: 3rem;
 }
 
+/* Hero Banner */
 .hero {
-    background: linear-gradient(120deg, #481326, #702640 60%, #17243b);
-    padding: 48px 38px;
-    border-radius: 18px;
+    background: radial-gradient(circle at 85% 20%, rgba(197, 160, 89, 0.18), transparent 45%),
+                linear-gradient(125deg, #3d0f20 0%, #5e1931 55%, #142136 100%);
+    padding: 48px 44px;
+    border-radius: 20px;
     color: white;
-    margin-bottom: 28px;
-    border: 1px solid rgba(198,161,91,.55);
+    margin-bottom: 32px;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    box-shadow: 0 18px 40px rgba(20, 33, 54, 0.12);
+    position: relative;
+    overflow: hidden;
 }
 
-.hero-eyebrow {
-    color: #e3c98f;
-    letter-spacing: 4px;
-    font-size: 11px;
+.hero-badge {
+    display: inline-block;
+    background: rgba(197, 160, 89, 0.15);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    color: #ebd39c;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 3px;
+    font-size: 10px;
     font-weight: 700;
+    text-transform: uppercase;
 }
 
 .hero-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 6vw, 64px);
+    font-size: clamp(36px, 5.5vw, 58px);
     font-weight: 700;
-    margin: 12px 0 4px 0;
+    margin: 14px 0 6px 0;
     letter-spacing: 1px;
+    line-height: 1.1;
 }
 
 .hero-subtitle {
-    color: #f3e8dc;
+    color: #e9dfd3;
     font-size: 16px;
+    max-width: 600px;
+    line-height: 1.5;
 }
 
+/* Section Headers */
 .section-eyebrow {
-    color: var(--gold);
+    color: #a6823c;
     letter-spacing: 3px;
     font-size: 10px;
     font-weight: 700;
+    text-transform: uppercase;
     margin-bottom: 4px;
 }
 
 .section-title {
     font-family: 'Playfair Display', serif;
     color: var(--burgundy);
-    font-size: 30px;
+    font-size: 28px;
+    font-weight: 700;
     margin-top: 0;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
+/* Input Control Wrapper */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--surface);
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    padding: 20px 24px !important;
+    box-shadow: 0 6px 20px rgba(20, 33, 54, 0.03);
+}
+
+/* KPI Metric Cards */
 .metric-card {
-    background: white;
-    border: 1px solid #e8dfd1;
-    border-top: 3px solid var(--gold);
-    padding: 22px;
-    border-radius: 12px;
-    min-height: 125px;
-    box-shadow: 0 5px 18px rgba(42, 30, 20, .04);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    padding: 24px 24px 20px 24px;
+    border-radius: 14px;
+    min-height: 142px;
+    box-shadow: 0 8px 24px rgba(42, 30, 20, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(42, 30, 20, 0.08);
+}
+
+.metric-card.featured {
+    background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+    border-top: 4px solid var(--burgundy);
 }
 
 .metric-label {
-    color: #77716b;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
 }
 
 .metric-value {
     color: var(--burgundy);
     font-family: 'Playfair Display', serif;
-    font-size: clamp(23px, 3vw, 32px);
+    font-size: clamp(26px, 3vw, 34px);
     font-weight: 700;
-    margin-top: 12px;
+    margin: 10px 0 6px 0;
+    line-height: 1.15;
 }
 
-.panel {
-    background: white;
-    border: 1px solid #e8dfd1;
-    border-radius: 14px;
-    padding: 22px;
-    margin-top: 12px;
-    margin-bottom: 18px;
+.metric-sub {
+    font-size: 12px;
+    color: #5b7a5e;
+    font-weight: 600;
 }
 
+.metric-sub.neutral {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* Tabs Styling */
+button[data-baseweb="tab"] {
+    font-family: 'DM Sans', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    color: var(--muted) !important;
+    padding: 10px 18px !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--burgundy) !important;
+}
+
+div[data-baseweb="tab-highlight"] {
+    background-color: var(--burgundy) !important;
+}
+
+/* Form Container */
 div[data-testid="stForm"] {
-    background: white;
-    border: 1px solid #e8dfd1;
-    border-radius: 14px;
-    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 22px rgba(20, 33, 54, 0.03);
 }
 
+/* Buttons */
 .stButton button,
 .stDownloadButton button,
 div[data-testid="stFormSubmitButton"] button {
     background: var(--burgundy);
     color: white;
     border: 1px solid var(--gold);
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: 600;
-    padding: 10px 20px;
+    letter-spacing: 0.4px;
+    padding: 10px 22px;
+    transition: all 0.2s ease;
 }
 
 .stButton button:hover,
 .stDownloadButton button:hover,
 div[data-testid="stFormSubmitButton"] button:hover {
-    background: #842b49;
+    background: var(--burgundy-light);
     color: white;
     border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(94, 25, 49, 0.25);
 }
 
+/* Disclaimer Box */
 .disclaimer {
-    background: #fffaf0;
-    border: 1px solid #dfc994;
+    background: #fcf9f2;
+    border: 1px solid #e2cfa3;
     border-left: 5px solid var(--gold);
-    padding: 18px;
-    border-radius: 9px;
-    color: #514735;
+    padding: 22px 24px;
+    border-radius: 12px;
+    color: #4a4132;
     font-size: 13px;
-    line-height: 1.65;
+    line-height: 1.7;
 }
 
+/* Footer */
 .footer {
     text-align: center;
-    color: #81776c;
+    color: #7c7267;
     font-size: 11px;
-    line-height: 1.8;
-    padding: 28px 10px 8px 10px;
-    border-top: 1px solid #e5dccf;
-    margin-top: 30px;
+    line-height: 1.9;
+    padding: 32px 10px 10px 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 36px;
+    letter-spacing: 0.5px;
 }
 
+/* Clean Input Borders */
 div[data-testid="stNumberInput"] input,
 div[data-testid="stTextInput"] input,
 div[data-testid="stTextArea"] textarea {
     border-radius: 8px;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -190,9 +265,8 @@ div[data-testid="stTextArea"] textarea {
 # ---------------------------------------------------------
 
 def format_inr(value):
-    """Format a number in Indian currency style."""
+    """Format a number in Indian currency style (Lakhs & Crores)."""
     value = float(value)
-
     if abs(value) >= 1_00_00_000:
         return f"₹{value / 1_00_00_000:.2f} Cr"
     elif abs(value) >= 1_00_000:
@@ -207,7 +281,6 @@ def calculate_sip(monthly_sip, annual_return, step_up, years):
     Contributions are assumed at the beginning of each month.
     The SIP increases once every 12 months.
     """
-
     monthly_rate = annual_return / 100 / 12
     current_sip = float(monthly_sip)
     portfolio = 0.0
@@ -217,20 +290,16 @@ def calculate_sip(monthly_sip, annual_return, step_up, years):
     yearly_records = []
 
     for month in range(1, years * 12 + 1):
-
-        # Increase SIP at the start of each new investment year
         if month > 1 and (month - 1) % 12 == 0:
             current_sip *= (1 + step_up / 100)
 
-        # Beginning-of-month contribution
         portfolio += current_sip
         total_invested += current_sip
-
-        # Monthly compounding
         portfolio *= (1 + monthly_rate)
 
         monthly_records.append({
             "Month": month,
+            "Year_Float": round(month / 12, 2),
             "Investment": total_invested,
             "Portfolio Value": portfolio,
             "Wealth Generated": portfolio - total_invested,
@@ -239,7 +308,6 @@ def calculate_sip(monthly_sip, annual_return, step_up, years):
 
         if month % 12 == 0:
             year_number = month // 12
-
             yearly_records.append({
                 "Year": year_number,
                 "Monthly SIP": current_sip,
@@ -259,16 +327,9 @@ def calculate_sip(monthly_sip, annual_return, step_up, years):
 
 def save_lead_to_google_sheet(data):
     """Send optional contact and planning details to Google Sheets."""
-
     try:
         script_url = st.secrets["GOOGLE_SCRIPT_URL"]
-
-        response = requests.post(
-            script_url,
-            json=data,
-            timeout=25
-        )
-
+        response = requests.post(script_url, json=data, timeout=25)
         response.raise_for_status()
 
         try:
@@ -283,13 +344,10 @@ def save_lead_to_google_sheet(data):
 
     except KeyError:
         return False, "GOOGLE_SCRIPT_URL is missing from Streamlit Secrets."
-
     except requests.exceptions.Timeout:
         return False, "The request timed out. Please try again."
-
     except requests.exceptions.RequestException as error:
         return False, f"Connection error: {error}"
-
     except Exception as error:
         return False, f"Unexpected error: {error}"
 
@@ -300,61 +358,66 @@ def save_lead_to_google_sheet(data):
 
 st.markdown("""
 <div class="hero">
-    <div class="hero-eyebrow">PREMIUM WEALTH MANAGEMENT</div>
+    <div class="hero-badge">Private Wealth Simulator</div>
     <div class="hero-title">WEALTH VISION</div>
     <div class="hero-subtitle">
-        Plan today. Grow tomorrow. Secure your future.
+        Plan today. Grow tomorrow. Visualize the long-term compounding power of disciplined step-up investments.
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
-# SIP CALCULATOR INPUTS
+# SIP CALCULATOR INPUTS (CARD CONTAINER)
 # ---------------------------------------------------------
 
 st.markdown("""
-<div class="section-eyebrow">YOUR FINANCIAL JOURNEY</div>
+<div class="section-eyebrow">STEP 01 · CONFIGURE PARAMETERS</div>
 <div class="section-title">Wealth Journey Planner</div>
 """, unsafe_allow_html=True)
 
-input_col1, input_col2, input_col3, input_col4 = st.columns(4)
+with st.container(border=True):
+    input_col1, input_col2, input_col3, input_col4 = st.columns(4, gap="medium")
 
-with input_col1:
-    monthly_sip = st.number_input(
-        "Initial Monthly SIP (₹)",
-        min_value=500,
-        max_value=10_00_00_000,
-        value=10000,
-        step=1000
-    )
+    with input_col1:
+        monthly_sip = st.number_input(
+            "Initial Monthly SIP (₹)",
+            min_value=500,
+            max_value=10_00_00_000,
+            value=10000,
+            step=1000,
+            help="Starting monthly investment amount."
+        )
 
-with input_col2:
-    annual_return = st.number_input(
-        "Expected Annual Return (%)",
-        min_value=0.0,
-        max_value=40.0,
-        value=12.0,
-        step=0.5
-    )
+    with input_col2:
+        annual_return = st.number_input(
+            "Expected Return (% p.a.)",
+            min_value=0.0,
+            max_value=40.0,
+            value=12.0,
+            step=0.5,
+            help="Expected annualized rate of return."
+        )
 
-with input_col3:
-    step_up = st.number_input(
-        "Annual SIP Step-Up (%)",
-        min_value=0.0,
-        max_value=100.0,
-        value=10.0,
-        step=1.0
-    )
+    with input_col3:
+        step_up = st.number_input(
+            "Annual Step-Up (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=10.0,
+            step=1.0,
+            help="Percentage increase in your monthly SIP every 12 months."
+        )
 
-with input_col4:
-    years = st.number_input(
-        "Investment Duration (Years)",
-        min_value=1,
-        max_value=50,
-        value=15,
-        step=1
-    )
+    with input_col4:
+        years = st.number_input(
+            "Duration (Years)",
+            min_value=1,
+            max_value=50,
+            value=15,
+            step=1,
+            help="Total investment horizon in years."
+        )
 
 
 # ---------------------------------------------------------
@@ -370,178 +433,224 @@ monthly_df, yearly_df, total_invested, estimated_wealth = calculate_sip(
 
 wealth_generated = estimated_wealth - total_invested
 final_monthly_sip = float(yearly_df.iloc[-1]["Monthly SIP"])
+wealth_multiplier = (estimated_wealth / total_invested) if total_invested > 0 else 1.0
+gain_share = (wealth_generated / estimated_wealth * 100) if estimated_wealth > 0 else 0.0
 
 
 # ---------------------------------------------------------
 # KPI CARDS
 # ---------------------------------------------------------
 
-st.markdown("### Your Wealth Snapshot")
+st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
+st.markdown("""
+<div class="section-eyebrow">STEP 02 · PROJECTED OUTCOME</div>
+<div class="section-title">Your Wealth Snapshot</div>
+""", unsafe_allow_html=True)
 
-kpi1, kpi2, kpi3 = st.columns(3)
+kpi1, kpi2, kpi3 = st.columns(3, gap="medium")
 
 with kpi1:
     st.markdown(f"""
-    <div class="metric-card">
-        <div class="metric-label">Estimated Wealth</div>
+    <div class="metric-card featured">
+        <div class="metric-label">Estimated Corpus</div>
         <div class="metric-value">{format_inr(estimated_wealth)}</div>
+        <div class="metric-sub">▲ {wealth_multiplier:.2f}x of total capital invested</div>
     </div>
     """, unsafe_allow_html=True)
 
 with kpi2:
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-label">Total Invested</div>
+        <div class="metric-label">Total Principal Invested</div>
         <div class="metric-value">{format_inr(total_invested)}</div>
+        <div class="metric-sub neutral">Final Monthly SIP: {format_inr(final_monthly_sip)}/mo</div>
     </div>
     """, unsafe_allow_html=True)
 
 with kpi3:
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-label">Wealth Generated</div>
+        <div class="metric-label">Net Wealth Generated</div>
         <div class="metric-value">{format_inr(wealth_generated)}</div>
+        <div class="metric-sub">+{gain_share:.1f}% of final corpus from returns</div>
     </div>
     """, unsafe_allow_html=True)
 
 st.caption(
-    "Illustrative calculation based on the assumptions selected above. "
-    "Actual investment returns may be higher or lower."
+    "Illustrative projection based on selected assumptions and monthly compounding. "
+    "Actual market returns will vary."
 )
 
-st.markdown("---")
+st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
-# GROWTH CHART
+# ANALYTICS TABS (CHARTS + LEDGER)
 # ---------------------------------------------------------
 
 st.markdown("""
-<div class="section-eyebrow">LONG-TERM PROJECTION</div>
-<div class="section-title">Your Wealth Growth</div>
+<div class="section-eyebrow">STEP 03 · DEEP DIVE</div>
+<div class="section-title">Portfolio Analytics & Roadmap</div>
 """, unsafe_allow_html=True)
 
-growth_fig = go.Figure()
+tab_growth, tab_breakdown, tab_ledger = st.tabs([
+    "📈 Wealth Growth Trajectory",
+    "🍩 Corpus & Step-Up Breakdown",
+    "📋 Year-by-Year Roadmap"
+])
 
-growth_fig.add_trace(go.Scatter(
-    x=monthly_df["Month"] / 12,
-    y=monthly_df["Portfolio Value"],
-    mode="lines",
-    name="Estimated Wealth",
-    line=dict(color="#641d35", width=3),
-    fill="tozeroy",
-    fillcolor="rgba(100,29,53,0.08)"
-))
+with tab_growth:
+    with st.container(border=True):
+        growth_fig = go.Figure()
 
-growth_fig.add_trace(go.Scatter(
-    x=monthly_df["Month"] / 12,
-    y=monthly_df["Investment"],
-    mode="lines",
-    name="Total Invested",
-    line=dict(color="#c6a15b", width=2, dash="dash")
-))
+        growth_fig.add_trace(go.Scatter(
+            x=monthly_df["Year_Float"],
+            y=monthly_df["Portfolio Value"],
+            mode="lines",
+            name="Estimated Corpus",
+            line=dict(color="#5e1931", width=3.5),
+            fill="tozeroy",
+            fillcolor="rgba(94, 25, 49, 0.09)",
+            hovertemplate="<b>Estimated Corpus:</b> ₹%{y:,.0f}<extra></extra>"
+        ))
 
-growth_fig.update_layout(
-    height=420,
-    template="plotly_white",
-    margin=dict(l=15, r=15, t=25, b=15),
-    xaxis_title="Investment Year",
-    yaxis_title="Amount (₹)",
-    legend=dict(orientation="h", y=1.12),
-    hovermode="x unified"
-)
+        growth_fig.add_trace(go.Scatter(
+            x=monthly_df["Year_Float"],
+            y=monthly_df["Investment"],
+            mode="lines",
+            name="Total Invested",
+            line=dict(color="#c5a059", width=2.5, dash="dash"),
+            hovertemplate="<b>Total Invested:</b> ₹%{y:,.0f}<extra></extra>"
+        ))
 
-growth_fig.update_yaxes(tickformat=",.0f")
+        growth_fig.update_layout(
+            height=420,
+            template="plotly_white",
+            font=dict(family="DM Sans, sans-serif", color="#142136"),
+            margin=dict(l=10, r=10, t=30, b=10),
+            xaxis_title="Investment Horizon (Years)",
+            yaxis_title="Value (₹)",
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="right",
+                x=1
+            ),
+            hovermode="x unified",
+            plot_bgcolor="rgba(0,0,0,0)",
+            paper_bgcolor="rgba(0,0,0,0)"
+        )
 
-st.plotly_chart(growth_fig, use_container_width=True)
+        growth_fig.update_xaxes(showgrid=False)
+        growth_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
 
+        st.plotly_chart(
+            growth_fig,
+            use_container_width=True,
+            config={"displayModeBar": False}
+        )
 
-# ---------------------------------------------------------
-# INVESTMENT VS WEALTH GENERATED
-# ---------------------------------------------------------
+with tab_breakdown:
+    with st.container(border=True):
+        chart_col1, chart_col2 = st.columns(2, gap="large")
 
-st.markdown("""
-<div class="section-eyebrow">PORTFOLIO COMPOSITION</div>
-<div class="section-title">Investment vs Wealth Generated</div>
-""", unsafe_allow_html=True)
+        with chart_col1:
+            st.markdown("**Principal vs. Compounding Gains**")
+            pie_fig = go.Figure(data=[go.Pie(
+                labels=["Total Invested", "Wealth Generated"],
+                values=[total_invested, max(wealth_generated, 0)],
+                hole=0.68,
+                marker=dict(
+                    colors=["#c5a059", "#5e1931"],
+                    line=dict(color="#ffffff", width=2)
+                ),
+                textinfo="percent",
+                hovertemplate="<b>%{label}</b><br>₹%{value:,.0f} (%{percent})<extra></extra>"
+            )])
 
-chart_col1, chart_col2 = st.columns(2)
+            pie_fig.update_layout(
+                height=340,
+                template="plotly_white",
+                font=dict(family="DM Sans, sans-serif", color="#142136"),
+                showlegend=True,
+                legend=dict(orientation="h", y=-0.1, x=0.2),
+                margin=dict(l=10, r=10, t=15, b=30),
+                annotations=[dict(
+                    text=f"<b>{format_inr(estimated_wealth)}</b><br><span style='font-size:11px;color:#6e6862'>Total Corpus</span>",
+                    x=0.5, y=0.5, font_size=16, showarrow=False
+                )]
+            )
 
-with chart_col1:
-    pie_fig = go.Figure(data=[go.Pie(
-        labels=["Total Invested", "Wealth Generated"],
-        values=[total_invested, max(wealth_generated, 0)],
-        hole=0.65,
-        marker=dict(colors=["#c6a15b", "#641d35"]),
-        textinfo="label+percent"
-    )])
+            st.plotly_chart(
+                pie_fig,
+                use_container_width=True,
+                config={"displayModeBar": False}
+            )
 
-    pie_fig.update_layout(
-        height=350,
-        template="plotly_white",
-        showlegend=True,
-        margin=dict(l=10, r=10, t=20, b=10)
-    )
+        with chart_col2:
+            st.markdown("**Annual Monthly SIP Progression**")
+            sip_fig = go.Figure()
 
-    st.plotly_chart(pie_fig, use_container_width=True)
+            sip_fig.add_trace(go.Bar(
+                x=yearly_df["Year"],
+                y=yearly_df["Monthly SIP"],
+                name="Monthly SIP",
+                marker_color="#5e1931",
+                marker_line_width=0,
+                hovertemplate="<b>Year %{x}</b><br>Monthly SIP: ₹%{y:,.0f}<extra></extra>"
+            ))
 
-with chart_col2:
-    sip_fig = go.Figure()
+            sip_fig.update_layout(
+                height=340,
+                template="plotly_white",
+                font=dict(family="DM Sans, sans-serif", color="#142136"),
+                xaxis_title="Year",
+                yaxis_title="Monthly SIP (₹)",
+                margin=dict(l=10, r=10, t=15, b=10),
+                plot_bgcolor="rgba(0,0,0,0)",
+                paper_bgcolor="rgba(0,0,0,0)"
+            )
 
-    sip_fig.add_trace(go.Bar(
-        x=yearly_df["Year"],
-        y=yearly_df["Monthly SIP"],
-        name="Monthly SIP",
-        marker_color="#641d35"
-    ))
+            sip_fig.update_xaxes(showgrid=False, dtick=1 if years <= 15 else 2)
+            sip_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
 
-    sip_fig.update_layout(
-        height=350,
-        template="plotly_white",
-        xaxis_title="Investment Year",
-        yaxis_title="Monthly SIP (₹)",
-        margin=dict(l=10, r=10, t=20, b=10)
-    )
+            st.plotly_chart(
+                sip_fig,
+                use_container_width=True,
+                config={"displayModeBar": False}
+            )
 
-    st.plotly_chart(sip_fig, use_container_width=True)
+with tab_ledger:
+    with st.container(border=True):
+        display_df = yearly_df.copy()
 
+        for column in [
+            "Monthly SIP",
+            "Annual Investment",
+            "Total Investment",
+            "Estimated Wealth",
+            "Wealth Generated"
+        ]:
+            display_df[column] = display_df[column].apply(
+                lambda value: f"₹{value:,.0f}"
+            )
 
-# ---------------------------------------------------------
-# YEAR-WISE PROJECTION TABLE
-# ---------------------------------------------------------
+        st.dataframe(
+            display_df,
+            use_container_width=True,
+            hide_index=True,
+            height=380
+        )
 
-st.markdown("""
-<div class="section-eyebrow">YEAR-BY-YEAR BREAKDOWN</div>
-<div class="section-title">Your Investment Roadmap</div>
-""", unsafe_allow_html=True)
+        csv_data = yearly_df.to_csv(index=False).encode("utf-8")
 
-display_df = yearly_df.copy()
-
-for column in [
-    "Monthly SIP",
-    "Annual Investment",
-    "Total Investment",
-    "Estimated Wealth",
-    "Wealth Generated"
-]:
-    display_df[column] = display_df[column].apply(
-        lambda value: f"₹{value:,.0f}"
-    )
-
-st.dataframe(
-    display_df,
-    use_container_width=True,
-    hide_index=True
-)
-
-csv_data = yearly_df.to_csv(index=False).encode("utf-8")
-
-st.download_button(
-    label="Download Year-wise Projection (CSV)",
-    data=csv_data,
-    file_name="wealth_vision_projection.csv",
-    mime="text/csv"
-)
+        st.download_button(
+            label="⬇ Download Year-wise Projection (CSV)",
+            data=csv_data,
+            file_name="wealth_vision_projection.csv",
+            mime="text/csv"
+        )
 
 st.markdown("---")
 
@@ -557,34 +666,28 @@ st.markdown("""
 
 st.write(
     "You can share your details or submit anonymously. "
-    "All fields below are optional except the consent confirmation. "
-    "Leave any field blank if you do not wish to share that information."
+    "All fields below are optional except the consent confirmation."
 )
 
 with st.form("wealth_vision_contact_form"):
-
-    st.markdown("#### Personal Information")
-
-    form_col1, form_col2 = st.columns(2)
+    st.markdown("##### 1. Personal Profile *(Optional)*")
+    form_col1, form_col2 = st.columns(2, gap="large")
 
     with form_col1:
         name = st.text_input(
-            "Name (Optional)",
+            "Full Name",
             placeholder="Leave blank to submit anonymously"
         )
-
         email = st.text_input(
-            "Email Address (Optional)",
+            "Email Address",
             placeholder="your@email.com"
         )
-
         phone = st.text_input(
-            "Phone Number (Optional)",
-            placeholder="Your contact number"
+            "Phone Number",
+            placeholder="+91 98765 43210"
         )
-
         age_range = st.selectbox(
-            "Age Range (Optional)",
+            "Age Bracket",
             [
                 "Prefer not to say",
                 "Below 25",
@@ -599,7 +702,7 @@ with st.form("wealth_vision_contact_form"):
 
     with form_col2:
         income_range = st.selectbox(
-            "Annual Income Range (Optional)",
+            "Annual Income Bracket",
             [
                 "Prefer not to say",
                 "Below ₹5 lakh",
@@ -610,14 +713,12 @@ with st.form("wealth_vision_contact_form"):
                 "Above ₹50 lakh"
             ]
         )
-
         monthly_investment = st.text_input(
-            "Potential Monthly Investment (Optional)",
-            placeholder="e.g. ₹10,000"
+            "Target Monthly Investment",
+            placeholder="e.g., ₹15,000"
         )
-
         investment_horizon = st.selectbox(
-            "Investment Horizon (Optional)",
+            "Preferred Investment Horizon",
             [
                 "Prefer not to say",
                 "Below 3 years",
@@ -628,9 +729,8 @@ with st.form("wealth_vision_contact_form"):
                 "Above 20 years"
             ]
         )
-
         risk_preference = st.selectbox(
-            "Risk Preference (Optional)",
+            "Risk Appetite",
             [
                 "Prefer not to say",
                 "Conservative",
@@ -640,10 +740,11 @@ with st.form("wealth_vision_contact_form"):
             ]
         )
 
-    st.markdown("#### Financial Goals")
+    st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+    st.markdown("##### 2. Financial Objectives *(Optional)*")
 
     investment_goal = st.multiselect(
-        "What are your financial goals? (Optional)",
+        "Primary Financial Goals",
         [
             "Retirement Planning",
             "Wealth Creation",
@@ -658,43 +759,40 @@ with st.form("wealth_vision_contact_form"):
         ]
     )
 
-    existing_investments = st.text_area(
-        "Existing Investments (Optional)",
-        placeholder=(
-            "You may share details of mutual funds, stocks, "
-            "FDs, EPF, NPS or other investments."
+    note_col1, note_col2 = st.columns(2, gap="large")
+    with note_col1:
+        existing_investments = st.text_area(
+            "Existing Portfolio Snapshot",
+            placeholder="Mutual funds, equities, FDs, EPF, NPS, etc.",
+            height=100
         )
-    )
+    with note_col2:
+        message = st.text_area(
+            "Additional Notes or Questions",
+            placeholder="Share any specific milestones or questions.",
+            height=100
+        )
 
-    message = st.text_area(
-        "Anything else you would like to share? (Optional)",
-        placeholder="Share your goals, questions or other information."
-    )
+    st.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
 
     consent = st.checkbox(
         "I understand that the information I submit will be stored "
-        "for the purpose described in this form. I voluntarily agree "
-        "to submit it."
+        "for the purpose described in this form, and I voluntarily agree to submit it."
     )
 
     submitted = st.form_submit_button(
-        "Submit Information",
+        "Submit Wealth Profile",
         use_container_width=True
     )
 
     if submitted:
-
         if not consent:
-            st.warning(
-                "Please confirm your consent before submitting."
-            )
-
+            st.warning("Please confirm your consent before submitting.")
         elif email.strip() and not re.match(
             r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
             email.strip()
         ):
             st.error("Please enter a valid email address, or leave it blank.")
-
         else:
             lead_data = {
                 "timestamp": datetime.now().astimezone().isoformat(),
@@ -713,9 +811,7 @@ with st.form("wealth_vision_contact_form"):
             }
 
             with st.spinner("Submitting your information..."):
-                success, response_message = save_lead_to_google_sheet(
-                    lead_data
-                )
+                success, response_message = save_lead_to_google_sheet(lead_data)
 
             if success:
                 st.success(response_message)
@@ -726,36 +822,31 @@ with st.form("wealth_vision_contact_form"):
             else:
                 st.error(response_message)
 
+st.markdown("<div style='height: 24px;'></div>", unsafe_allow_html=True)
+
 
 # ---------------------------------------------------------
 # SEBI AND INVESTMENT DISCLAIMER
 # ---------------------------------------------------------
 
 st.markdown("""
-<div class="section-eyebrow">IMPORTANT INFORMATION</div>
+<div class="section-eyebrow">REGULATORY &amp; EDUCATIONAL NOTICE</div>
 <div class="section-title">Disclaimer</div>
 
 <div class="disclaimer">
-<strong>Educational and informational purpose only.</strong><br><br>
-
+<strong>For educational and informational purposes only.</strong><br><br>
 WEALTH VISION is an educational wealth-planning and calculation tool.
 The creator of this platform is not registered with the Securities and
-Exchange Board of India (SEBI) as an Investment Adviser or Research Analyst.
-
-The calculations, projections, examples and information displayed on this
+Exchange Board of India (SEBI) as an Investment Adviser or Research Analyst.<br><br>
+The calculations, projections, examples, and information displayed on this
 website are illustrative and based on user-selected assumptions. They do
-not represent actual or guaranteed investment returns.
-
-Nothing on this website should be interpreted as personalized investment
-advice, a recommendation to buy, sell or hold any security, or an offer
-or solicitation to invest in any financial product.
-
-Mutual funds, stocks and other market-linked investments are subject to
+not represent actual or guaranteed investment returns. Nothing on this website
+should be interpreted as personalized investment advice, a recommendation to buy,
+sell, or hold any security, or an offer or solicitation to invest in any financial product.<br><br>
+Mutual funds, stocks, and other market-linked investments are subject to
 market risks. Investors may lose some or all of their invested capital.
-Past performance does not guarantee future results.
-
-Please evaluate your financial circumstances and consult a SEBI-registered
-Investment Adviser before making investment decisions.
+Past performance does not guarantee future results. Please evaluate your financial
+circumstances and consult a SEBI-registered Investment Adviser before making investment decisions.
 </div>
 """, unsafe_allow_html=True)
 
@@ -766,12 +857,8 @@ Investment Adviser before making investment decisions.
 
 st.markdown("""
 <div class="footer">
-    <strong>WEALTH VISION</strong><br>
-    Plan today. Grow tomorrow. Secure your future.<br><br>
-
+    <strong>WEALTH VISION</strong> · Plan today. Grow tomorrow. Secure your future.<br>
     DESIGNED &amp; CREATED BY SUBIR DAS<br><br>
-
-    NOT A SEBI-REGISTERED INVESTMENT ADVISER OR RESEARCH ANALYST<br>
-    Educational tool only. Investment returns are not guaranteed.
+    NOT A SEBI-REGISTERED INVESTMENT ADVISER OR RESEARCH ANALYST · EDUCATIONAL TOOL ONLY
 </div>
 """, unsafe_allow_html=True)
