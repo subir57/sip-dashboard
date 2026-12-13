@@ -65,13 +65,14 @@ div[data-testid="stSelectbox"] label p,
 div[data-testid="stMultiSelect"] label,
 div[data-testid="stMultiSelect"] label p,
 div[data-testid="stTextArea"] label,
-div[data-testid="stTextArea"] label p {
+div[data-testid="stTextArea"] label p,
+div[data-testid="stRadio"] label,
+div[data-testid="stRadio"] label p {
     color: #142136 !important;
     font-weight: 600 !important;
     font-size: 14px !important;
     opacity: 1 !important;
     visibility: visible !important;
-    display: block !important;
 }
 
 div[data-testid="stNumberInput"],
@@ -191,23 +192,6 @@ div[data-testid="stNumberInput"] > div {
 .metric-sub.neutral {
     color: var(--muted);
     font-weight: 500;
-}
-
-/* Tabs Styling */
-button[data-baseweb="tab"] {
-    font-family: 'DM Sans', sans-serif !important;
-    font-weight: 600 !important;
-    font-size: 14px !important;
-    color: var(--muted) !important;
-    padding: 10px 18px !important;
-}
-
-button[data-baseweb="tab"][aria-selected="true"] {
-    color: var(--burgundy) !important;
-}
-
-div[data-baseweb="tab-highlight"] {
-    background-color: var(--burgundy) !important;
 }
 
 /* Form Container */
@@ -505,7 +489,7 @@ st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
-# ANALYTICS TABS (CHARTS + LEDGER)
+# ANALYTICS VIEW SWITCHER (CHARTS + LEDGER)
 # ---------------------------------------------------------
 
 st.markdown("""
@@ -513,13 +497,18 @@ st.markdown("""
 <div class="section-title">Portfolio Analytics & Roadmap</div>
 """, unsafe_allow_html=True)
 
-tab_growth, tab_breakdown, tab_ledger = st.tabs([
-    "📈 Wealth Growth Trajectory",
-    "🍩 Corpus & Step-Up Breakdown",
-    "📋 Year-by-Year Roadmap"
-])
+selected_view = st.radio(
+    "Select View",
+    [
+        "Wealth Growth Trajectory",
+        "Corpus & Step-Up Breakdown",
+        "Year-by-Year Roadmap"
+    ],
+    horizontal=True,
+    key="wv_analytics_view"
+)
 
-with tab_growth:
+if selected_view == "Wealth Growth Trajectory":
     growth_fig = go.Figure()
 
     growth_fig.add_trace(go.Scatter(
@@ -570,7 +559,7 @@ with tab_growth:
         config={"displayModeBar": False}
     )
 
-with tab_breakdown:
+elif selected_view == "Corpus & Step-Up Breakdown":
     chart_col1, chart_col2 = st.columns(2, gap="large")
 
     with chart_col1:
@@ -639,7 +628,7 @@ with tab_breakdown:
             config={"displayModeBar": False}
         )
 
-with tab_ledger:
+else:
     display_df = yearly_df.copy()
 
     for column in [
