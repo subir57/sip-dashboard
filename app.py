@@ -119,12 +119,17 @@ footer {visibility: hidden;}
 }
 
 /* Input Control Wrapper */
-div[data-testid="stVerticalBlockBorderWrapper"] {
+.planner-card {
     background: var(--surface);
-    border: 1px solid var(--border) !important;
-    border-radius: 16px !important;
-    padding: 20px 24px !important;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 26px;
     box-shadow: 0 6px 20px rgba(20, 33, 54, 0.03);
+    margin-bottom: 10px;
+}
+
+div[data-testid="stNumberInput"] {
+    width: 100% !important;
 }
 
 /* KPI Metric Cards */
@@ -368,7 +373,7 @@ st.markdown("""
 
 
 # ---------------------------------------------------------
-# SIP CALCULATOR INPUTS (CARD CONTAINER)
+# SIP CALCULATOR INPUTS (RESPONSIVE 2x2 GRID)
 # ---------------------------------------------------------
 
 st.markdown("""
@@ -377,9 +382,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 with st.container(border=True):
-    input_col1, input_col2, input_col3, input_col4 = st.columns(4, gap="medium")
+    row1_col1, row1_col2 = st.columns(2, gap="large")
 
-    with input_col1:
+    with row1_col1:
         monthly_sip = st.number_input(
             "Initial Monthly SIP (₹)",
             min_value=500,
@@ -389,7 +394,7 @@ with st.container(border=True):
             help="Starting monthly investment amount."
         )
 
-    with input_col2:
+    with row1_col2:
         annual_return = st.number_input(
             "Expected Return (% p.a.)",
             min_value=0.0,
@@ -399,7 +404,9 @@ with st.container(border=True):
             help="Expected annualized rate of return."
         )
 
-    with input_col3:
+    row2_col1, row2_col2 = st.columns(2, gap="large")
+
+    with row2_col1:
         step_up = st.number_input(
             "Annual Step-Up (%)",
             min_value=0.0,
@@ -409,7 +416,7 @@ with st.container(border=True):
             help="Percentage increase in your monthly SIP every 12 months."
         )
 
-    with input_col4:
+    with row2_col2:
         years = st.number_input(
             "Duration (Years)",
             min_value=1,
