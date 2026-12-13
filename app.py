@@ -43,9 +43,12 @@ st.markdown("""
 header[data-testid="stHeader"] {background: transparent;}
 footer {visibility: hidden;}
 
-.stApp {
-    background-color: var(--cream);
-    color: var(--navy);
+/* Enforce consistent light-luxury surface even when OS/browser is in Dark Mode */
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: var(--cream) !important;
+    color: var(--navy) !important;
     font-family: 'DM Sans', sans-serif;
 }
 
@@ -55,7 +58,24 @@ footer {visibility: hidden;}
     padding-bottom: 3rem;
 }
 
-/* Force all widget labels to stay clearly visible */
+/* Force readable text across markdown, captions, radios, and checkboxes */
+.stApp p,
+.stApp span,
+.stApp li,
+.stApp label,
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stCaptionContainer"] p,
+div[data-testid="stCheckbox"] label p,
+div[data-testid="stRadio"] label p {
+    color: #142136 !important;
+}
+
+div[data-testid="stCaptionContainer"] p {
+    color: #5f5852 !important;
+    font-size: 13px !important;
+}
+
+/* Force all widget labels & inputs to remain visible with crisp contrast */
 div[data-testid="stNumberInput"] label,
 div[data-testid="stNumberInput"] label p,
 div[data-testid="stTextInput"] label,
@@ -66,8 +86,8 @@ div[data-testid="stMultiSelect"] label,
 div[data-testid="stMultiSelect"] label p,
 div[data-testid="stTextArea"] label,
 div[data-testid="stTextArea"] label p,
-div[data-testid="stRadio"] label,
-div[data-testid="stRadio"] label p {
+div[data-testid="stRadio"] > label,
+div[data-testid="stRadio"] > label p {
     color: #142136 !important;
     font-weight: 600 !important;
     font-size: 14px !important;
@@ -82,13 +102,32 @@ div[data-testid="stNumberInput"] > div {
     opacity: 1 !important;
 }
 
+div[data-testid="stNumberInput"] input,
+div[data-testid="stTextInput"] input,
+div[data-testid="stTextArea"] textarea,
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+    background-color: #ffffff !important;
+    color: #142136 !important;
+    border-radius: 8px !important;
+}
+
+/* Card wrapper around Plotly charts */
+div[data-testid="stPlotlyChart"] {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px 8px 16px;
+    box-shadow: 0 6px 20px rgba(20, 33, 54, 0.04);
+}
+
 /* Hero Banner */
 .hero {
     background: radial-gradient(circle at 85% 20%, rgba(197, 160, 89, 0.18), transparent 45%),
                 linear-gradient(125deg, #3d0f20 0%, #5e1931 55%, #142136 100%);
     padding: 48px 44px;
     border-radius: 20px;
-    color: white;
+    color: white !important;
     margin-bottom: 32px;
     border: 1px solid rgba(197, 160, 89, 0.45);
     box-shadow: 0 18px 40px rgba(20, 33, 54, 0.12);
@@ -100,7 +139,7 @@ div[data-testid="stNumberInput"] > div {
     display: inline-block;
     background: rgba(197, 160, 89, 0.15);
     border: 1px solid rgba(197, 160, 89, 0.45);
-    color: #ebd39c;
+    color: #ebd39c !important;
     padding: 5px 14px;
     border-radius: 999px;
     letter-spacing: 3px;
@@ -113,13 +152,14 @@ div[data-testid="stNumberInput"] > div {
     font-family: 'Playfair Display', serif;
     font-size: clamp(36px, 5.5vw, 58px);
     font-weight: 700;
+    color: #ffffff !important;
     margin: 14px 0 6px 0;
     letter-spacing: 1px;
     line-height: 1.1;
 }
 
 .hero-subtitle {
-    color: #e9dfd3;
+    color: #e9dfd3 !important;
     font-size: 16px;
     max-width: 600px;
     line-height: 1.5;
@@ -127,7 +167,7 @@ div[data-testid="stNumberInput"] > div {
 
 /* Section Headers */
 .section-eyebrow {
-    color: #a6823c;
+    color: #a6823c !important;
     letter-spacing: 3px;
     font-size: 10px;
     font-weight: 700;
@@ -137,11 +177,19 @@ div[data-testid="stNumberInput"] > div {
 
 .section-title {
     font-family: 'Playfair Display', serif;
-    color: var(--burgundy);
+    color: var(--burgundy) !important;
     font-size: 28px;
     font-weight: 700;
     margin-top: 0;
     margin-bottom: 16px;
+}
+
+.chart-heading {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy) !important;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 6px 0 10px 2px;
 }
 
 /* KPI Metric Cards */
@@ -167,7 +215,7 @@ div[data-testid="stNumberInput"] > div {
 }
 
 .metric-label {
-    color: var(--muted);
+    color: var(--muted) !important;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.4px;
@@ -175,7 +223,7 @@ div[data-testid="stNumberInput"] > div {
 }
 
 .metric-value {
-    color: var(--burgundy);
+    color: var(--burgundy) !important;
     font-family: 'Playfair Display', serif;
     font-size: clamp(26px, 3vw, 34px);
     font-weight: 700;
@@ -185,18 +233,18 @@ div[data-testid="stNumberInput"] > div {
 
 .metric-sub {
     font-size: 12px;
-    color: #5b7a5e;
+    color: #3f6b43 !important;
     font-weight: 600;
 }
 
 .metric-sub.neutral {
-    color: var(--muted);
+    color: var(--muted) !important;
     font-weight: 500;
 }
 
 /* Form Container */
 div[data-testid="stForm"] {
-    background: var(--surface);
+    background: var(--surface) !important;
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 28px;
@@ -207,9 +255,9 @@ div[data-testid="stForm"] {
 .stButton button,
 .stDownloadButton button,
 div[data-testid="stFormSubmitButton"] button {
-    background: var(--burgundy);
-    color: white;
-    border: 1px solid var(--gold);
+    background: var(--burgundy) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--gold) !important;
     border-radius: 10px;
     font-weight: 600;
     letter-spacing: 0.4px;
@@ -217,12 +265,16 @@ div[data-testid="stFormSubmitButton"] button {
     transition: all 0.2s ease;
 }
 
+.stButton button p,
+.stDownloadButton button p,
+div[data-testid="stFormSubmitButton"] button p {
+    color: #ffffff !important;
+}
+
 .stButton button:hover,
 .stDownloadButton button:hover,
 div[data-testid="stFormSubmitButton"] button:hover {
-    background: var(--burgundy-light);
-    color: white;
-    border-color: var(--gold);
+    background: var(--burgundy-light) !important;
     box-shadow: 0 4px 12px rgba(94, 25, 49, 0.25);
 }
 
@@ -233,7 +285,7 @@ div[data-testid="stFormSubmitButton"] button:hover {
     border-left: 5px solid var(--gold);
     padding: 22px 24px;
     border-radius: 12px;
-    color: #4a4132;
+    color: #4a4132 !important;
     font-size: 13px;
     line-height: 1.7;
 }
@@ -241,19 +293,13 @@ div[data-testid="stFormSubmitButton"] button:hover {
 /* Footer */
 .footer {
     text-align: center;
-    color: #7c7267;
+    color: #7c7267 !important;
     font-size: 11px;
     line-height: 1.9;
     padding: 32px 10px 10px 10px;
     border-top: 1px solid var(--border);
     margin-top: 36px;
     letter-spacing: 0.5px;
-}
-
-div[data-testid="stNumberInput"] input,
-div[data-testid="stTextInput"] input,
-div[data-testid="stTextArea"] textarea {
-    border-radius: 8px;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -272,6 +318,32 @@ def format_inr(value):
         return f"₹{value / 1_00_000:.2f} L"
     else:
         return f"₹{value:,.0f}"
+
+
+def format_inr_axis(value):
+    """Compact Indian currency labels for chart Y-axes."""
+    value = float(value)
+    if value == 0:
+        return "₹0"
+    if abs(value) >= 1_00_00_000:
+        cr = value / 1_00_00_000
+        return f"₹{cr:.1f} Cr" if cr % 1 != 0 else f"₹{cr:.0f} Cr"
+    elif abs(value) >= 1_00_000:
+        lakh = value / 1_00_000
+        return f"₹{lakh:.1f} L" if lakh % 1 != 0 else f"₹{lakh:.0f} L"
+    elif abs(value) >= 1_000:
+        return f"₹{value / 1_000:.0f}K"
+    else:
+        return f"₹{value:,.0f}"
+
+
+def build_inr_ticks(max_value, steps=5):
+    """Generate clean Y-axis tick values and Indian currency labels."""
+    if max_value <= 0:
+        return [0], ["₹0"]
+    tickvals = [max_value * i / steps for i in range(steps + 1)]
+    ticktext = [format_inr_axis(v) for v in tickvals]
+    return tickvals, ticktext
 
 
 def calculate_sip(monthly_sip, annual_return, step_up, years):
@@ -296,9 +368,13 @@ def calculate_sip(monthly_sip, annual_return, step_up, years):
         total_invested += current_sip
         portfolio *= (1 + monthly_rate)
 
+        yr_num = (month - 1) // 12 + 1
+        mo_in_yr = (month - 1) % 12 + 1
+
         monthly_records.append({
             "Month": month,
-            "Year_Float": round(month / 12, 2),
+            "Year_Float": month / 12,
+            "Period_Label": f"Year {yr_num}, Month {mo_in_yr}",
             "Investment": total_invested,
             "Portfolio Value": portfolio,
             "Wealth Generated": portfolio - total_invested,
@@ -498,60 +574,84 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 selected_view = st.radio(
-    "Select View",
+    "Display Mode",
     [
-        "Wealth Growth Trajectory",
-        "Corpus & Step-Up Breakdown",
-        "Year-by-Year Roadmap"
+        "📊 Visual Charts",
+        "📋 Year-by-Year Roadmap"
     ],
     horizontal=True,
     key="wv_analytics_view"
 )
 
-if selected_view == "Wealth Growth Trajectory":
+if selected_view == "📊 Visual Charts":
+    st.markdown('<div class="chart-heading">Wealth Growth Trajectory</div>', unsafe_allow_html=True)
+
+    y_tickvals, y_ticktext = build_inr_ticks(estimated_wealth)
+
     growth_fig = go.Figure()
 
     growth_fig.add_trace(go.Scatter(
         x=monthly_df["Year_Float"],
         y=monthly_df["Portfolio Value"],
+        customdata=monthly_df["Period_Label"],
         mode="lines",
         name="Estimated Corpus",
         line=dict(color="#5e1931", width=3.5),
         fill="tozeroy",
-        fillcolor="rgba(94, 25, 49, 0.09)",
-        hovertemplate="<b>Estimated Corpus:</b> ₹%{y:,.0f}<extra></extra>"
+        fillcolor="rgba(94, 25, 49, 0.10)",
+        hovertemplate="<b>%{customdata}</b><br>Estimated Corpus: <b>₹%{y:,.0f}</b><extra></extra>"
     ))
 
     growth_fig.add_trace(go.Scatter(
         x=monthly_df["Year_Float"],
         y=monthly_df["Investment"],
+        customdata=monthly_df["Period_Label"],
         mode="lines",
         name="Total Invested",
         line=dict(color="#c5a059", width=2.5, dash="dash"),
-        hovertemplate="<b>Total Invested:</b> ₹%{y:,.0f}<extra></extra>"
+        hovertemplate="Total Invested: <b>₹%{y:,.0f}</b><extra></extra>"
     ))
 
     growth_fig.update_layout(
-        height=420,
+        height=410,
         template="plotly_white",
-        font=dict(family="DM Sans, sans-serif", color="#142136"),
-        margin=dict(l=10, r=10, t=30, b=10),
+        font=dict(family="DM Sans, sans-serif", color="#142136", size=12),
+        margin=dict(l=15, r=20, t=40, b=20),
         xaxis_title="Investment Horizon (Years)",
-        yaxis_title="Value (₹)",
+        yaxis_title="Portfolio Value",
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=1.02,
             xanchor="right",
-            x=1
+            x=1,
+            font=dict(color="#142136", size=12)
         ),
         hovermode="x unified",
-        plot_bgcolor="rgba(0,0,0,0)",
-        paper_bgcolor="rgba(0,0,0,0)"
+        hoverlabel=dict(
+            bgcolor="#ffffff",
+            bordercolor="#e6dfd3",
+            font=dict(family="DM Sans, sans-serif", color="#142136", size=12)
+        ),
+        plot_bgcolor="#ffffff",
+        paper_bgcolor="#ffffff"
     )
 
-    growth_fig.update_xaxes(showgrid=False)
-    growth_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
+    growth_fig.update_xaxes(
+        showgrid=False,
+        linecolor="#e6dfd3",
+        tickfont=dict(color="#142136"),
+        title_font=dict(color="#142136"),
+        dtick=1 if years <= 15 else (2 if years <= 30 else 5)
+    )
+    growth_fig.update_yaxes(
+        tickvals=y_tickvals,
+        ticktext=y_ticktext,
+        gridcolor="#f2ede4",
+        linecolor="#e6dfd3",
+        tickfont=dict(color="#142136"),
+        title_font=dict(color="#142136")
+    )
 
     st.plotly_chart(
         growth_fig,
@@ -559,33 +659,53 @@ if selected_view == "Wealth Growth Trajectory":
         config={"displayModeBar": False}
     )
 
-elif selected_view == "Corpus & Step-Up Breakdown":
+    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
     chart_col1, chart_col2 = st.columns(2, gap="large")
 
     with chart_col1:
-        st.markdown("**Principal vs. Compounding Gains**")
+        st.markdown('<div class="chart-heading">Principal vs. Compounding Gains</div>', unsafe_allow_html=True)
+
         pie_fig = go.Figure(data=[go.Pie(
             labels=["Total Invested", "Wealth Generated"],
             values=[total_invested, max(wealth_generated, 0)],
-            hole=0.68,
+            hole=0.66,
             marker=dict(
                 colors=["#c5a059", "#5e1931"],
-                line=dict(color="#ffffff", width=2)
+                line=dict(color="#ffffff", width=3)
             ),
             textinfo="percent",
+            textfont=dict(color="#ffffff", size=13, family="DM Sans, sans-serif"),
             hovertemplate="<b>%{label}</b><br>₹%{value:,.0f} (%{percent})<extra></extra>"
         )])
 
         pie_fig.update_layout(
-            height=340,
+            height=360,
             template="plotly_white",
             font=dict(family="DM Sans, sans-serif", color="#142136"),
             showlegend=True,
-            legend=dict(orientation="h", y=-0.1, x=0.2),
-            margin=dict(l=10, r=10, t=15, b=30),
+            legend=dict(
+                orientation="h",
+                yanchor="top",
+                y=-0.06,
+                xanchor="center",
+                x=0.5,
+                font=dict(color="#142136", size=12)
+            ),
+            margin=dict(l=15, r=15, t=20, b=45),
+            plot_bgcolor="#ffffff",
+            paper_bgcolor="#ffffff",
+            hoverlabel=dict(
+                bgcolor="#ffffff",
+                bordercolor="#e6dfd3",
+                font=dict(family="DM Sans, sans-serif", color="#142136", size=12)
+            ),
             annotations=[dict(
                 text=f"<b>{format_inr(estimated_wealth)}</b><br><span style='font-size:11px;color:#6e6862'>Total Corpus</span>",
-                x=0.5, y=0.5, font_size=16, showarrow=False
+                x=0.5,
+                y=0.5,
+                font=dict(size=15, color="#5e1931", family="Playfair Display, serif"),
+                showarrow=False
             )]
         )
 
@@ -596,31 +716,60 @@ elif selected_view == "Corpus & Step-Up Breakdown":
         )
 
     with chart_col2:
-        st.markdown("**Annual Monthly SIP Progression**")
+        st.markdown('<div class="chart-heading">Annual Monthly SIP Progression</div>', unsafe_allow_html=True)
+
+        sip_tickvals, sip_ticktext = build_inr_ticks(final_monthly_sip)
+
         sip_fig = go.Figure()
 
         sip_fig.add_trace(go.Bar(
             x=yearly_df["Year"],
             y=yearly_df["Monthly SIP"],
+            customdata=yearly_df["Annual Investment"],
             name="Monthly SIP",
-            marker_color="#5e1931",
-            marker_line_width=0,
-            hovertemplate="<b>Year %{x}</b><br>Monthly SIP: ₹%{y:,.0f}<extra></extra>"
+            marker=dict(
+                color="#5e1931",
+                line=dict(width=0)
+            ),
+            hovertemplate=(
+                "<b>Year %{x}</b><br>"
+                "Monthly SIP: <b>₹%{y:,.0f}</b><br>"
+                "Annual Outlay: ₹%{customdata:,.0f}<extra></extra>"
+            )
         ))
 
         sip_fig.update_layout(
-            height=340,
+            height=360,
             template="plotly_white",
             font=dict(family="DM Sans, sans-serif", color="#142136"),
-            xaxis_title="Year",
-            yaxis_title="Monthly SIP (₹)",
-            margin=dict(l=10, r=10, t=15, b=10),
-            plot_bgcolor="rgba(0,0,0,0)",
-            paper_bgcolor="rgba(0,0,0,0)"
+            xaxis_title="Investment Year",
+            yaxis_title="Monthly SIP",
+            margin=dict(l=15, r=15, t=20, b=35),
+            plot_bgcolor="#ffffff",
+            paper_bgcolor="#ffffff",
+            bargap=0.28,
+            hoverlabel=dict(
+                bgcolor="#ffffff",
+                bordercolor="#e6dfd3",
+                font=dict(family="DM Sans, sans-serif", color="#142136", size=12)
+            )
         )
 
-        sip_fig.update_xaxes(showgrid=False, dtick=1 if years <= 15 else 2)
-        sip_fig.update_yaxes(tickformat=",.0f", gridcolor="#f0ece3")
+        sip_fig.update_xaxes(
+            showgrid=False,
+            linecolor="#e6dfd3",
+            tickfont=dict(color="#142136"),
+            title_font=dict(color="#142136"),
+            nticks=min(int(years), 10)
+        )
+        sip_fig.update_yaxes(
+            tickvals=sip_tickvals,
+            ticktext=sip_ticktext,
+            gridcolor="#f2ede4",
+            linecolor="#e6dfd3",
+            tickfont=dict(color="#142136"),
+            title_font=dict(color="#142136")
+        )
 
         st.plotly_chart(
             sip_fig,
@@ -646,7 +795,7 @@ else:
         display_df,
         use_container_width=True,
         hide_index=True,
-        height=380
+        height=400
     )
 
     csv_data = yearly_df.to_csv(index=False).encode("utf-8")
